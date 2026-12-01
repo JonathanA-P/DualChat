@@ -409,7 +409,7 @@ class _ChatScreenState extends State<ChatScreen> with TickerProviderStateMixin {
                     _buildSpecRow('Header Overhead', isTcp ? '20 Bytes (Fixed, up to 60B)' : '8 Bytes (Fixed)'),
                     _buildSpecRow('Connection Setup', isTcp ? '3-Way Handshake (SYN, SYN-ACK, ACK)' : 'Connectionless (Direct Transmit)'),
                     _buildSpecRow('Framing Data', isTcp ? r'Byte-Stream dengan Delimiter \n' : 'Datagram Diskrit (Maks 65.507B)'),
-                    _buildSpecRow('Keamanan', '⚠️ Plaintext / Unencrypted (Dapat disniff di Wireshark)'),
+                    _buildSpecRow('Keamanan', '🔒 E2EE AES-256-CBC (Terenkripsi di TCP & UDP)'),
                   ],
                 ),
               ),
