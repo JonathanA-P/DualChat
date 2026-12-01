@@ -81,11 +81,19 @@ python3 server.py --proto both --host 0.0.0.0 --tcp-port 5000 --udp-port 5001
 Server mencatat log trafik ke `results/server_tcp.csv` dan `results/server_udp.csv`. Tekan `Ctrl+C` untuk menghentikan server dengan rapi.
 
 ### 2. Menjalankan Aplikasi Klien Mobile / Desktop (Flutter)
-Pastikan server berjalan terlebih dahulu, lalu jalankan aplikasi pada Android Emulator atau Desktop:
+Pastikan server berjalan terlebih dahulu (`--host 0.0.0.0` agar bisa diakses emulator maupun HP di Wi-Fi yang sama):
 ```bash
+# Jalankan langsung dari source code:
+flutter pub get
 flutter run
+
+# Atau build / install file APK siap pakai:
+flutter build apk --release
+adb install build/app/outputs/flutter-apk/app-release.apk
 ```
-> **Catatan Android Emulator:** Alamat `127.0.0.1` / `localhost` otomatis dipetakan ke host gateway emulator `10.0.2.2` oleh [dualchat_client.dart](lib/services/dualchat_client.dart) sehingga paket langsung masuk ke interface `lo` laptop dan siap ditangkap di Wireshark (`tcp.port == 5000 || udp.port == 5001`).
+> **Catatan Koneksi:**
+> - **Android Emulator:** Alamat `127.0.0.1` / `localhost` otomatis dipetakan ke host gateway emulator `10.0.2.2` oleh [dualchat_client.dart](lib/services/dualchat_client.dart) sehingga trafik langsung melewati interface `lo` laptop untuk direkam di Wireshark (`tcp.port == 5000 || udp.port == 5001`).
+> - **HP Fisik (LAN / Wi-Fi):** Isi field Host/IP pada halaman Profil di aplikasi dengan alamat IP laptop tempat `server.py` berjalan.
 
 ### 3. Menjalankan Web UI Studio (Browser Dashboard)
 Pastikan port `5000`/`5001` tidak sedang dipakai proses lain, lalu jalankan:
